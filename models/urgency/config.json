@@ -1,0 +1,10 @@
+{
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "threshold": 0.5,
+  "classes": [
+    "critical",
+    "high",
+    "low",
+    "medium"
+  ]
+}
