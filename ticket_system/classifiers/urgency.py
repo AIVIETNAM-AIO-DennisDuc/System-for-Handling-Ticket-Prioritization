@@ -20,23 +20,16 @@ class UrgencyClassifier(Classifier):
     def __init__(self, model_dir=URGENCY_MODEL_DIR):
         path = model_dir / MODEL_FILENAME
         if not path.is_file():
-            raise FileNotFoundError(
-                f"Không tìm thấy model: {path}. Chạy python training/train_urgency.py."
-            )
-
+            raise FileNotFoundError(f"Không tìm thấy model: {path}")
         with path.open("rb") as model_file:
             self.model = pickle.load(model_file)
-        if set(self.model.classes_) != set(config.URGENCY_LEVELS):
-            raise ValueError("File model phải chứa đủ bốn nhãn urgency.")
 
         cfg_path = model_dir / "config.json"
-        embedding_model = DEFAULT_EMBEDDING_MODEL
-        if cfg_path.is_file():
-            cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
-            embedding_model = cfg.get("embedding_model", DEFAULT_EMBEDDING_MODEL)
-
-        self.embedding_model = embedding_model
-        self.embedder = TextEmbedding(model_name=embedding_model, threads=os.cpu_count())
+        cfg = json.loads(cfg_path.read_text(encoding="utf-8")) if cfg_path.is_file() else {}
+        self.embedder = TextEmbedding(
+            cfg.get("embedding_model", DEFAULT_EMBEDDING_MODEL),
+            threads=os.cpu_count(),
+        )
 
     def predict(self, content):
         text = content if isinstance(content, str) else ""
