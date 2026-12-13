@@ -88,24 +88,24 @@ Ba mô hình được đánh giá trên cùng hai tập Polaris theo thời gian
 
 | Thuật toán | Accuracy | Macro-F1 | Recall `critical` | ECE (càng thấp càng tốt) |
 | --- | ---: | ---: | ---: | ---: |
-| **BGE-small + Logistic Regression (model chính)** | 99,60% | 0,9950 | **258/258** | **0,0256** |
-| TF-IDF + Logistic Regression (baseline) | 99,78% | 0,9973 | 258/258 | 0,0822 |
-| TF-IDF + Random Forest (đối chứng) | 99,64% | 0,9963 | 257/258 | 0,1659 |
+| **BGE-small + Logistic Regression (model chính)** | 99,60% | 0,9950 | **100,00%** | **0,0256** |
+| TF-IDF + Logistic Regression (baseline) | 99,78% | 0,9973 | 100,00% | 0,0822 |
+| TF-IDF + Random Forest (đối chứng) | 99,64% | 0,9963 | 99,61% | 0,1659 |
 
 **Tập test (2.286 ticket — 24 ca `critical`):**
 
 | Thuật toán | Accuracy | Macro-F1 | Recall `critical` | ECE (càng thấp càng tốt) |
 | --- | ---: | ---: | ---: | ---: |
-| **BGE-small + Logistic Regression (model chính)** | 98,78% | 0,9735 | 23/24 | **0,0316** |
-| TF-IDF + Logistic Regression (baseline) | 99,13% | 0,9770 | 23/24 | 0,0929 |
-| TF-IDF + Random Forest (đối chứng) | 99,13% | 0,9707 | 21/24 | 0,1848 |
+| **BGE-small + Logistic Regression (model chính)** | 98,78% | 0,9735 | **95,83%** | **0,0316** |
+| TF-IDF + Logistic Regression (baseline) | 99,13% | 0,9770 | 95,83% | 0,0929 |
+| TF-IDF + Random Forest (đối chứng) | 99,13% | 0,9707 | 87,50% | 0,1848 |
 
 ### Kết luận
 
 **Sử dụng BGE-small + Logistic Regression (`C=5.0`) cho hệ thống.**
 
 - Trên cả hai tập validation và test, **BGE-small + Logistic Regression** giữ ổn định độ chính xác (~99%) và có **ECE thấp nhất** (`0,0256` trên validation và `0,0316` trên test) — thấp hơn khoảng **3 lần** so với baseline TF-IDF (`0,0822` / `0,0929`) và hơn **6 lần** so với Random Forest (`0,1659` / `0,1848`), giúp nhánh quyết định gọi LLM khi `confidence < 0,5` hoạt động tin cậy hơn.
-- Nhận diện đầy đủ **258/258 (100%)** ca `critical` trên tập validation và **23/24** trên tập test (cao hơn **21/24** của Random Forest), đồng thời chuyển văn bản bằng Sentence Embedding (`BAAI/bge-small-en-v1.5`) giúp mô hình nắm bắt ngữ nghĩa cả câu thay vì chỉ khớp từ khóa như TF-IDF.
+- Đạt Recall `critical` **100,00%** (258/258) trên tập validation và **95,83%** (23/24) trên tập test (cao hơn **87,50%** của Random Forest), đồng thời chuyển văn bản bằng Sentence Embedding (`BAAI/bge-small-en-v1.5`) giúp mô hình nắm bắt ngữ nghĩa cả câu thay vì chỉ khớp từ khóa như TF-IDF.
 - File classifier chỉ nặng ~6,9 KB, tốc độ suy luận trên CPU ~10–80 ms/ticket và dễ retrain định kỳ mà không cần GPU.
 
 **Hạn chế.** Polaris là bộ dữ liệu mô phỏng với phân bố nhãn gắn chặt theo loại sự cố và một số chủ đề không có mẫu `high`/`critical`. Do đó, với các ticket quá ngắn (thiếu ngữ cảnh ảnh hưởng) hoặc tình huống lạ ngoài miền Polaris, hệ thống vẫn cần kết hợp nhánh **LLM fallback** và vòng lặp **Continuous Learning** từ phản hồi của nhân viên.
