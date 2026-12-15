@@ -1,7 +1,9 @@
 <h1 align="center">HỆ THỐNG PHÂN LOẠI MỨC ĐỘ KHẨN CẤP CỦA TICKET HỖ TRỢ (ITSM)</h1>
 
 ---
-
+Link POC: https://ticket-prioritization.streamlit.app/
+Link GitHub: https://github.com/AIVIETNAM-AIO-DennisDuc/System-for-Handling-Ticket-Prioritization
+Link YouTube: https://www.youtube.com/watch?v=GZlnQ1iumTs&list=PLV-z51IXzcUQ
 ## I. GIỚI THIỆU
 
 Dự án tự động hóa khâu **tiếp nhận và điều phối ticket hỗ trợ kỹ thuật** bằng NLP và ML. Với mỗi ticket, hệ thống:
