@@ -2,6 +2,12 @@
 
 ---
 
+- Link POC: https://ticket-prioritization.streamlit.app/
+- Link GitHub: https://github.com/AIVIETNAM-AIO-DennisDuc/System-for-Handling-Ticket-Prioritization
+- Link YouTube: https://www.youtube.com/watch?v=GZlnQ1iumTs&list=PLV-z51IXzcUQ
+
+---
+
 ## I. GIỚI THIỆU
 
 Dự án tự động hóa khâu **tiếp nhận và điều phối ticket hỗ trợ kỹ thuật** bằng NLP và ML. Với mỗi ticket, hệ thống:
@@ -22,14 +28,14 @@ Dự án tự động hóa khâu **tiếp nhận và điều phối ticket hỗ 
 
 ## III. CÔNG NGHỆ SỬ DỤNG
 
-| Nhóm             | Công nghệ                                |
-| ---------------- | ---------------------------------------- |
-| Ngôn ngữ         | Python 3.10+                             |
-| Giao diện        | Streamlit                                |
-| Machine Learning | CatBoost, scikit-learn, fastembed (ONNX) |
-| Xử lý dữ liệu    | pandas                                   |
-| Lưu trữ          | SQLite                                   |
-| Kiểm thử         | pytest                                   |
+| Nhóm             | Công nghệ                                   |
+| ---------------- | ------------------------------------------- |
+| Ngôn ngữ         | Python 3.10+                                |
+| Giao diện        | Streamlit                                   |
+| Machine Learning | Logistic Regression, CatBoost, scikit-learn |
+| Xử lý dữ liệu    | pandas                                      |
+| Lưu trữ          | SQLite                                      |
+| Kiểm thử         | pytest                                      |
 
 ---
 
